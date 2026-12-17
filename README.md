@@ -1,38 +1,36 @@
-# Movie Recommendation System — Machine Learning
+# Movie Recommendation System
 
-An educational machine-learning project exploring approaches for recommending movies from user preferences and movie metadata.
+A reproducible content-based movie recommender built with TF-IDF, cosine similarity, and Streamlit. The original Google Colab notebook is retained as a learning reference.
 
-## Recommendation approaches described
+## Features
+- Combines available metadata: genre, overview, keywords, cast, and director.
+- Uses TF-IDF to represent movie descriptions and cosine similarity to rank candidates.
+- Excludes the selected movie from its own recommendations.
+- Handles missing optional metadata and unknown movie titles.
+- Includes a lightweight Streamlit interface.
 
-- **Collaborative filtering:** user-based and item-based recommendation approaches.
-- **Matrix factorization:** Singular Value Decomposition (SVD) and Alternating Least Squares (ALS).
-- **Content-based filtering:** recommendations based on movie attributes and features.
+## Files
+- app.py — Streamlit application and recommendation pipeline.
+- movie recommendation.ipynb — original exploratory notebook.
+- dataset.csv — not included; provide a dataset you are permitted to use.
 
-## Project workflow
+## Dataset setup
+Place dataset.csv in the repository root. It must contain a title column and at least one of genre, overview, keywords, cast, or director. The app detects which optional metadata columns are present. Respect the dataset's license; do not commit copyrighted data unless redistribution is allowed.
 
-1. Load movie and rating data.
-2. Clean and prepare user, item, and feature information.
-3. Build recommendation models.
-4. Generate recommendations for a user or item.
-5. Evaluate recommendation quality.
+## Run locally
+    python -m venv .venv
+    # Windows: .venv\Scripts\activate
+    # macOS/Linux: source .venv/bin/activate
+    pip install -r requirements.txt
+    streamlit run app.py
 
-## Evaluation
+## How it works
+1. Clean movie titles and combine available metadata.
+2. Convert metadata into TF-IDF vectors.
+3. Calculate cosine similarity.
+4. Rank the most similar movies, excluding the selected title.
 
-The project description references Precision, Recall, and Mean Squared Error (MSE). For recommendation tasks, report the evaluation protocol and data split clearly; ranking metrics should be measured on held-out interactions.
+## Limitations and evaluation
+This is a content-based recommender, not collaborative filtering. It does not learn from user ratings or viewing history. Similarity scores are not probabilities or quality ratings. Evaluate with a labelled relevance set and ranking metrics such as Precision@K, Recall@K, and NDCG@K before making quality claims.
 
-## Getting started
-
-Review the source files and notebooks in this repository to identify the data files and dependencies used by the implementation. Add exact installation and execution commands as the project is made reproducible.
-
-## Suggested future improvements
-
-- Document the dataset, source, and license.
-- Add a `requirements.txt` or environment file.
-- Explain the recommendation input and output format.
-- Compare simple popularity and content-based baselines with collaborative methods.
-- Include reproducible evaluation results and example recommendations.
-- Add screenshots if the user interface is part of the project.
-
-## Repository
-
-https://github.com/taaha2627/Movie-Recommendation-ML-Code
+The original notebook uses CountVectorizer and cosine similarity and expects dataset.csv in its working directory. The new app adds input validation, optional metadata handling, and an interactive interface.
